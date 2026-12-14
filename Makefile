@@ -94,7 +94,7 @@ hooks:
 	$(UI) ok "Hooks configurados com sucesso em .githooks!"
 test:
 	$(UI) step "Validando integridade e scripts de automação..."
-	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/OSS/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -exec sh -n {} +
+	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -exec sh -n {} +
 	if [ -d ".githooks" ]; then \
 		find .githooks -type f -exec sh -n {} +; \
 	fi
@@ -130,14 +130,14 @@ format:
 	echo "🎨 Formatando arquivos (MD, JSON, YAML, HTML, CSS) com Prettier recursivamente..."
 	if command -v prettier > "/dev/null" 2>&1; then \
 		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+			-not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
 			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 			-not -path "*/target/*" -not -path "*/.cache/*" \
 			-exec prettier --write {} +; \
 		$(UI) ok "Todos os arquivos do Training foram formatados recursivamente!"; \
 	elif command -v npx > "/dev/null" 2>&1; then \
 		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+			-not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
 			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 			-not -path "*/target/*" -not -path "*/.cache/*" \
 			-exec npx --yes prettier --write {} +; \
@@ -152,14 +152,14 @@ lint-format:
 	$(UI) step "Validando formatação (MD, JSON, YAML, HTML, CSS) com Prettier..."
 	if command -v prettier > "/dev/null" 2>&1; then \
 		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+			-not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
 			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 			-not -path "*/target/*" -not -path "*/.cache/*" \
 			-exec prettier --check {} +; \
 		$(UI) ok "Formatação 100% em conformidade!"; \
 	elif command -v npx > "/dev/null" 2>&1; then \
 		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+			-not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
 			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 			-not -path "*/target/*" -not -path "*/.cache/*" \
 			-exec npx --yes prettier --check {} +; \
