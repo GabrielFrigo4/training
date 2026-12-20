@@ -1,0 +1,73 @@
+#!/usr/bin/env sh
+# template:sync
+# ----------------------------------------------------------------
+# Hook: Universal Git Commit-Msg Shim
+# ----------------------------------------------------------------
+
+set -eu
+
+_msg_file="${1:-}"
+if [ -z "${_msg_file}" ] || [ ! -f "${_msg_file}" ]; then
+	exit 0
+fi
+
+case "${_msg_file}" in
+	/*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+	*) _msg_file="$(pwd)/${_msg_file}" ;;
+esac
+
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONUTF8=1
+export PYTHONIOENCODING="utf-8"
+export PYTHON_LAZY_IMPORTS="all"
+
+_repo_root="$(git rev-parse --show-toplevel 2> "/dev/null" || pwd)"
+cd "${_repo_root}"
+
+_is_valid_py() {
+	[ -f "$1" ] && [ -x "$1" ] || return 1
+	case "$1" in
+		*/WindowsApps/*|*\\WindowsApps\\*) return 1 ;;
+	esac
+	"$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' > "/dev/null" 2>&1
+}
+
+_resolve_py() {
+	for _name in python3 python3.exe python python.exe; do
+		_rest="${PATH:-}:"
+		while [ -n "${_rest}" ]; do
+			_dir="${_rest%%:*}"
+			_rest="${_rest#*:}"
+			[ -n "${_dir}" ] || _dir="."
+			_bin="${_dir}/${_name}"
+			if _is_valid_py "${_bin}"; then
+				printf '%s\n' "${_bin}"
+				return 0
+			fi
+		done
+	done
+	for _bin in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+		if _is_valid_py "${_bin}"; then
+			printf '%s\n' "${_bin}"
+			return 0
+		fi
+	done
+	return 1
+}
+
+if [ ! -f ".scripts/hooks/commit_msg.py" ]; then
+	printf '❌ [commit-msg] Missing .scripts/hooks/commit_msg.py.\n' >&2
+	exit 1
+fi
+
+_py_bin="$(_resolve_py || true)"
+if [ -n "${_py_bin}" ]; then
+	exec "${_py_bin}" -B ".scripts/hooks/commit_msg.py" "${_msg_file}"
+fi
+
+if command -v py > "/dev/null" 2>&1 && py -3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' > "/dev/null" 2>&1; then
+	exec py -3 -B ".scripts/hooks/commit_msg.py" "${_msg_file}"
+fi
+
+printf '❌ [commit-msg] Python 3.11+ required.\n' >&2
+exit 1

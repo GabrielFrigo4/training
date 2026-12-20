@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+    push:
+        branches: [main, master]
+    pull_request:
+        branches: [main, master]
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONUTF8: "1"
+    PYTHONIOENCODING: "utf-8"
+
+jobs:
+    hub-tests:
+        name: 🧪 Hub Syntax & Sovereign Template Gate
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+              with:
+                  submodules: recursive
+
+            - name: Run Hub Shell Syntax Tests
+              run: make test
+
+            - name: Verify Sovereign Template Sync (0 Drift)
+              run: make sync-template-check

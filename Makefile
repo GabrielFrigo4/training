@@ -207,3 +207,17 @@ actions-rerun:
 
 actions-cancel:
 	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)
+
+sync-template:
+	if [ -n "$(ONLY)" ]; then \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --workspace-root . --only "$(ONLY)"; \
+	else \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --workspace-root .; \
+	fi
+
+sync-template-check:
+	if [ -n "$(ONLY)" ]; then \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --check --workspace-root . --only "$(ONLY)"; \
+	else \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --check --workspace-root .; \
+	fi

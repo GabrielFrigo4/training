@@ -1,0 +1,90 @@
+# template:sync
+name: CI
+
+on:
+    push:
+        branches: [main, master]
+    pull_request:
+        branches: [main, master]
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONUTF8: "1"
+    PYTHONIOENCODING: "utf-8"
+    PYTHON_LAZY_IMPORTS: "all"
+
+jobs:
+    quality-gate:
+        name: 🛡️ Universal Quality Gate
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Validate Submodules Integrity
+              if: hashFiles('.gitmodules') != ''
+              run: |
+                  git submodule sync --recursive
+                  git submodule update --init --recursive || echo "⚠️ Some private submodules could not be initialized without SSH credentials."
+                  git submodule status | while read -r sha path rest; do
+                    case "$sha" in
+                      U*)
+                        echo "❌ Submodule $path has merge conflicts!" >&2
+                        exit 1
+                        ;;
+                    esac
+                  done
+
+            - name: Install Shell & Lua Interpreters
+              run: |
+                  sudo apt update || true
+                  if ! apt-cache show zsh > "/dev/null" 2>&1; then
+                    sudo add-apt-repository -y universe || true
+                    sudo apt update || true
+                  fi
+                  _lua_pkgs="$(apt-cache pkgnames lua 2> "/dev/null" | grep -E '^lua[0-9]+\.[0-9]+$' | sed 's/^lua//' | LC_ALL=C sort -t. -k1,1nr -k2,2nr || true)"
+                  _lua_pkg=""
+                  for _cand in ${_lua_pkgs}; do
+                    if apt-cache show "lua${_cand}" > "/dev/null" 2>&1; then
+                      _lua_pkg="lua${_cand}"
+                      break
+                    fi
+                  done
+                  for pkg in zsh fish ${_lua_pkg}; do
+                    sudo apt install -y --no-install-recommends "$pkg" || true
+                  done
+
+            - name: Check Whitespace & Conflict Markers
+              run: python3 -B .scripts/hooks/ci_gate.py conflicts
+
+            - name: Audit Git Index Modes (Regra 4a) & EOL (LF)
+              run: python3 -B .scripts/hooks/ci_gate.py modes
+
+            - name: Run Static Policy Audit
+              run: python3 -B .scripts/hooks/ci_gate.py policy
+
+            - name: Validate Shell, Lua & Python Syntax
+              run: python3 -B .scripts/hooks/ci_gate.py syntax
+
+            - name: Setup Node.js & Prettier
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "lts/*"
+
+            - name: Validate Formatting (Prettier)
+              run: |
+                  npm install -g prettier
+                  python3 -B .scripts/hooks/ci_gate.py prettier
+
+            - name: Run Architecture Audit Suite
+              if: hashFiles('.scripts/audit/all.py') != ''
+              run: python3 -B .scripts/audit/all.py
