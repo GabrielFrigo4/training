@@ -11,6 +11,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     PYTHONDONTWRITEBYTECODE: "1"
@@ -21,8 +24,9 @@ jobs:
     hub-tests:
         name: 🧪 Hub Syntax & Sovereign Template Gate
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         steps:
-            - name: Checkout Repository
+            - name: Checkout Code
               uses: actions/checkout@v7
               with:
                   submodules: recursive
