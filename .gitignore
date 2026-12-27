@@ -103,5 +103,4 @@ id_rsa*
 id_ed25519*
 
 # template:sync:local:start training
-PolyCTF/
 # template:sync:local:end training

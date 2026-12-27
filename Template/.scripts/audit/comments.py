@@ -35,6 +35,7 @@ IGNORE_DIRS = {
     "terminals",
     "editors",
     "docs",
+    "articles",
     "agents",
     "skills",
     "__pycache__",

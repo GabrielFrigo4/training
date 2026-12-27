@@ -6,3 +6,7 @@
 	path = Marathon
 	url = https://github.com/GabrielFrigo4/icpc-training.git
 	branch = main
+[submodule "PolyCTF"]
+	path = PolyCTF
+	url = https://github.com/GabrielFrigo4/polyctf.git
+	branch = main
