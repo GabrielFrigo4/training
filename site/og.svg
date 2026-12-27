@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#38e59a" stop-opacity="0.2"/>
+      <stop offset="60%" stop-color="#38e59a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#202c3d" stroke-opacity="0.4" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#080b10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="#0f141c" fill-opacity="0.72" stroke="#202c3d" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="4" rx="2" fill="#38e59a" fill-opacity="0.85"/>
+
+  <!-- Brand badge -->
+  <rect x="88" y="96" width="48" height="48" rx="10" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="112" y="128" fill="#38e59a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">T</text>
+  <text x="154" y="117" fill="#38e59a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">TRAINING HUB // ALGORITMOS &amp; CTF</text>
+  <text x="154" y="138" fill="#93a6bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">edu.gabrielfrigo.dev.br</text>
+
+  <!-- Title & Subtitle -->
+  <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Training Hub</text>
+  <text x="88" y="318" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5">Alto rendimento algorítmico e prática ofensiva.</text>
+  <text x="88" y="378" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">Programação competitiva, Maratona SBC/ICPC (GRUB UFABC),</text>
+  <text x="88" y="410" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">CLI tools/cpt sem dependências e plataforma offline PolyCTF.</text>
+
+  <!-- Chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
+    <rect x="88" y="476" width="110" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="143" y="498" fill="#38e59a" text-anchor="middle">C++23</text>
+    <rect x="210" y="476" width="110" height="34" rx="7" fill="#4cc9f0" fill-opacity="0.14" stroke="#4cc9f0" stroke-opacity="0.45"/>
+    <text x="265" y="498" fill="#4cc9f0" text-anchor="middle">Python</text>
+    <rect x="332" y="476" width="100" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="382" y="498" fill="#f5b942" text-anchor="middle">Rust</text>
+    <rect x="444" y="476" width="120" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="504" y="498" fill="#38e59a" text-anchor="middle">SBC / ICPC</text>
+    <rect x="576" y="476" width="116" height="34" rx="7" fill="#4cc9f0" fill-opacity="0.14" stroke="#4cc9f0" stroke-opacity="0.45"/>
+    <text x="634" y="498" fill="#4cc9f0" text-anchor="middle">PolyCTF</text>
+  </g>
+
+  <!-- Technical marker -->
+  <text x="1112" y="500" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">300+ SOLUÇÕES REGISTRADAS</text>
+  <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
+  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Algorithms, Marathon &amp; PolyCTF // Zero dependências externas</text>
+  <text x="1112" y="564" fill="#38e59a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://edu.gabrielfrigo.dev.br/</text>
+</svg>
