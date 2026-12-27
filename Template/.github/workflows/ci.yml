@@ -87,6 +87,9 @@ jobs:
                   npm install -g prettier
                   python3 -B .scripts/hooks/ci_gate.py prettier
 
+            - name: Install PyYAML (apt)
+              run: sudo apt-get update && sudo apt-get install -y python3-yaml
+
             - name: Run Architecture Audit Suite
               if: hashFiles('.scripts/audit/all.py') != ''
               run: python3 -B .scripts/audit/all.py
