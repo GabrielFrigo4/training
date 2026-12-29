@@ -21,8 +21,18 @@ IGNORE_DIRS = {
     ".system_generated",
     "build",
     "dist",
-    "target",
 }
+
+
+def _configure_stdio():
+    """Reconfigure stdout and stderr to UTF-8 with replacement when supported."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
 
 
 def _is_flua_script(full_path, rel_path, lines):
@@ -42,7 +52,12 @@ def scan_repository(root_dir, soft_limit=128, hard_limit=256, whitelist=None):
     clean_scripts = []
 
     for root, dirs, files in os.walk(root_dir):
-        dirs[:] = [d for d in dirs if d not in IGNORE_DIRS]
+        base = os.path.basename(root)
+        dirs[:] = [
+            d
+            for d in dirs
+            if d not in IGNORE_DIRS and not (base == "target" and d in ("debug", "release"))
+        ]
         for f in sorted(files):
             if f.endswith((".sh", ".cmd", ".ps1", ".lua")):
                 rel_path = os.path.relpath(os.path.join(root, f), root_dir)
@@ -53,7 +68,8 @@ def scan_repository(root_dir, soft_limit=128, hard_limit=256, whitelist=None):
                     continue
                 count = len(lines)
 
-                is_whitelisted = rel_path in whitelist
+                rel_norm = rel_path.replace("\\", "/")
+                is_whitelisted = rel_norm in whitelist or rel_path in whitelist
                 if count > hard_limit:
                     fatal_monoliths.append((count, rel_path, is_whitelisted))
                 elif count > soft_limit:
@@ -67,6 +83,7 @@ def scan_repository(root_dir, soft_limit=128, hard_limit=256, whitelist=None):
 
 
 def main():
+    _configure_stdio()
     parser = argparse.ArgumentParser(
         description="Auditor de Scripts Monolíticos")
     parser.add_argument("--soft-limit", type=int, default=128,

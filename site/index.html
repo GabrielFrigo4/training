@@ -32,7 +32,7 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="#">
+      <a class="site-brand" href="#topo">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Training Hub</span>
         <span class="brand-sub">edu</span>
@@ -48,7 +48,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="topo" class="wrap">
     <section class="hero">
       <div class="hero-kicker">edu.gabrielfrigo.dev.br &bull; C++23 &bull; Python &bull; Rust &bull; CTF Multi-SO</div>
       <h1>Alto rendimento algorítmico e prática ofensiva.</h1>
@@ -217,20 +217,20 @@
             <span>Workflow rápido</span>
             <button class="btn btn-sm" type="button" data-copy="cmd-cpt">Copiar</button>
           </div>
-          <pre id="cmd-cpt">./tools/cpt new practice/codeforces/normal/div-2/round-1000 A B C D E
+          <pre id="cmd-cpt"><code>./tools/cpt new practice/codeforces/normal/div-2/round-1000 A B C D E
 ./tools/cpt run practice/codeforces/normal/div-2/round-1000/A
 ./tools/cpt test
 ./tools/cpt clip practice/codeforces/normal/div-2/round-1000/A/main.cpp
-./tools/cpt stats</pre>
+./tools/cpt stats</code></pre>
         </div>
         <div class="code-box">
           <div class="code-head">
             <span>GCC com Sanitizers</span>
             <button class="btn btn-sm" type="button" data-copy="cmd-gcc">Copiar</button>
           </div>
-          <pre id="cmd-gcc">g++ -std=c++23 -O2 -Wall -Wextra -Wconversion \
+          <pre id="cmd-gcc"><code>g++ -std=c++23 -O2 -Wall -Wextra -Wconversion \
     -Wshadow -fsanitize=undefined \
-    -Wl,-z,stack-size=268435456 main.cpp -o main</pre>
+    -Wl,-z,stack-size=268435456 main.cpp -o main</code></pre>
         </div>
       </div>
     </section>

@@ -23,8 +23,8 @@
 
 ## 3. Contrato e Soberanias (Training Hub)
 
-- **Stack e papel:** Programação competitiva, biblioteca de algoritmos e cadernos/modelos da Maratona de Programação.
-- **Soberanias intocáveis:** Preserva templates portáveis (C/C++/Rust/Python), ausência de warnings sob `-Wall -Wextra -Wconversion` e saída estrita de código de erro em juízes locais.
+- **Stack e papel:** Programação competitiva, biblioteca de algoritmos, Maratona de Programação (ICPC/SBC) e prática ofensiva CTF / PolyCTF.
+- **Soberanias intocáveis:** Preserva templates portáveis (`C23`, `C++23`, `Python 3.11+` stdlib), compilação sem warnings sob `-Wall -Wextra -Wconversion`, sementes PRNG determinísticas em fuzz/stress tests, saída estrita de código de erro em juízes locais e isolamento de `articles/`/`writeups/` e `tests/cases/`.
 
 <!-- template:sync:local:end repo -->
 
