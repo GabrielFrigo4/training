@@ -11,15 +11,15 @@ Projetos derivados do `Training/Template` atendem programação competitiva, bib
 ## 1. Compilação Estrita & Portabilidade
 
 - Soluções em C e C++ devem compilar sem warnings com flags rigorosas:
-  - C23: `-std=c23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror`
-  - C++23: `-std=c++23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror`
+    - C23: `-std=c23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror`
+    - C++23: `-std=c++23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror`
 - Evite cabeçalhos não-portáveis (como `<bits/stdc++.h>`) nos starters e bibliotecas compartilhadas para manter paridade entre GCC, Clang, Linux, BSD e Windows.
 - Em Python, utilize Python 3.11+ stdlib mantendo entradas e saídas determinísticas em UTF-8.
 
 ## 2. Juízes Locais & Reprodutibilidade
 
 - Scripts de verificação e juízes locais devem retornar código de saída não-zero imediatamente em `WA`, `RE`, `TLE` ou falha de compilação.
-- Em *stress tests* e *fuzzing* determinístico, sempre aceite e registre uma semente explícita de PRNG para permitir reprodução exata de contraexemplos.
+- Em _stress tests_ e _fuzzing_ determinístico, sempre aceite e registre uma semente explícita de PRNG para permitir reprodução exata de contraexemplos.
 - Mantenha casos de entrada/saída organizados em `tests/cases/` e nunca sobrescreva arquivos esperados sem intenção explícita.
 
 ## 3. Writeups, Artigos & Hermetismo
