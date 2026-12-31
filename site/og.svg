@@ -43,6 +43,6 @@
   <!-- Technical marker -->
   <text x="1112" y="500" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">300+ SOLUÇÕES REGISTRADAS</text>
   <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
-  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Algorithms, Marathon &amp; PolyCTF // Zero dependências externas</text>
+  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Algorithms, ICPC &amp; PolyCTF // Zero dependências externas</text>
   <text x="1112" y="564" fill="#38e59a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://edu.gabrielfrigo.dev.br/</text>
 </svg>

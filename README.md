@@ -26,7 +26,7 @@ flowchart TD
     subgraph TH ["🎯 Training Hub"]
         direction LR
         ALGO["⚡ Algorithms<br/>Hub Geral de Programação Competitiva<br/>Templates C++23 / Rust / Python • CLI cpt • Handbook"]
-        MARA["🏆 Marathon<br/>Maratona de Programação SBC / ICPC<br/>Final Nacional 2026 • Makefiles Oficiais"]
+        ICPC["🏆 ICPC<br/>Maratona de Programação SBC / ICPC<br/>Final Nacional 2026 • Makefiles Oficiais"]
         PCTF["🛡️ PolyCTF<br/>Treinamento Ofensivo & Defensivo Multi-SO<br/>VMs • Containers • Jails • Offline"]
     end
 ```
@@ -37,9 +37,9 @@ flowchart TD
 
 | Componente                      | Foco & Responsabilidade                                                             | Tecnologias Centrais                   | Repositório Remoto                                                                                                               |
 | :------------------------------ | :---------------------------------------------------------------------------------- | :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| [**`Algorithms`**](Algorithms/) | Templates, handbook de algoritmos e resoluções para Codeforces, AtCoder, OBI e CSES | C++23, Python 3.12, Rust, Bash (`cpt`) | [`GabrielFrigo4/cp-training`](https://github.com/GabrielFrigo4/cp-training)                                                      |
-| [**`Marathon`**](Marathon/)     | Treino oficial para a Maratona SBC / ICPC focado na Final Nacional 2026             | C++23, POSIX Makefile, GCC             | [`GabrielFrigo4/icpc-training`](https://github.com/GabrielFrigo4/icpc-training)                                                  |
-| [**`PolyCTF`**](PolyCTF/)       | Plataforma local e offline de treinamento ofensivo e defensivo multi-SO             | Python 3.11+, VMs, Containers, Jails   | [`GabrielFrigo4/PolyCTF`](https://github.com/GabrielFrigo4/PolyCTF) • [ctf.gabrielfrigo.dev.br](https://ctf.gabrielfrigo.dev.br) |
+| [**`Algorithms`**](Algorithms/) | Templates, handbook de algoritmos e resoluções para Codeforces, AtCoder, OBI e CSES | C++23, Python 3.12, Rust, Bash (`cpt`) | [`GabrielFrigo4/algorithms`](https://github.com/GabrielFrigo4/algorithms)                                                        |
+| [**`ICPC`**](ICPC/)             | Treino oficial para a Maratona SBC / ICPC focado na Final Nacional 2026             | C++23, POSIX Makefile, GCC             | [`GabrielFrigo4/icpc`](https://github.com/GabrielFrigo4/icpc)                                                                    |
+| [**`PolyCTF`**](PolyCTF/)       | Plataforma local e offline de treinamento ofensivo e defensivo multi-SO             | Python 3.11+, VMs, Containers, Jails   | [`GabrielFrigo4/polyctf`](https://github.com/GabrielFrigo4/polyctf) • [ctf.gabrielfrigo.dev.br](https://ctf.gabrielfrigo.dev.br) |
 
 ---
 

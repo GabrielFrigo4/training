@@ -28,11 +28,11 @@ if str(SCRIPT_DIR) not in sys.path:
 import _ui as ui  # noqa: E402
 
 HUB_NAME = 'Training'
-REPOS: tuple[str, ...] = ('Algorithms', 'Marathon')
+REPOS: tuple[str, ...] = ('Algorithms', 'ICPC', 'PolyCTF')
 EDITORS: tuple[str, ...] = ()
 ALL_REPOS: tuple[str, ...] = REPOS + EDITORS
 PRIVATE_REPOS: tuple[tuple[str, str], ...] = ()
-CLEAN_SUBDIRS: tuple[str, ...] = ('Algorithms', 'Marathon')
+CLEAN_SUBDIRS: tuple[str, ...] = ('Algorithms', 'ICPC', 'PolyCTF')
 CLEAN_EXTRA_DIRS: tuple[str, ...] = ()
 SKIP_OSS: bool = False
 HAS_GITMODULES_GUARD: bool = False

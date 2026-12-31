@@ -14,8 +14,8 @@ PY  = $(PYTHON) -B -X utf8
 UI  = $(PY) .scripts/_ui.py
 HUB = $(PY) .scripts/hub.py
 
-REPOS         = Algorithms Marathon
-ACTIONS_REPOS = . Algorithms Marathon
+REPOS         = Algorithms ICPC PolyCTF
+ACTIONS_REPOS = . Algorithms ICPC PolyCTF
 
 .PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel \
 	help clone pull upgit status test audit format prettier lint-format hooks ci main clean \

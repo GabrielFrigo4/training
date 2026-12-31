@@ -1,10 +1,10 @@
 [submodule "Algorithms"]
 	path = Algorithms
-	url = https://github.com/GabrielFrigo4/cp-training.git
+	url = https://github.com/GabrielFrigo4/algorithms.git
 	branch = main
 [submodule "Marathon"]
-	path = Marathon
-	url = https://github.com/GabrielFrigo4/icpc-training.git
+	path = ICPC
+	url = https://github.com/GabrielFrigo4/icpc.git
 	branch = main
 [submodule "PolyCTF"]
 	path = PolyCTF
